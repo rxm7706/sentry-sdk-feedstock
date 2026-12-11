@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  version: "3.1.0"
+
+package:
+  name: sentry-sdk
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/s/sentry-sdk/sentry_sdk-${{ version }}.tar.gz
+  sha256: f1c58b825e0399a75b79b624011ad68df74569c4da6b7095d938d5b04639668b
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - urllib3 >=1.26.11
+    - certifi
+
+tests:
+  - python:
+      imports:
+        - sentry_sdk
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+
+about:
+  homepage: https://github.com/getsentry/sentry-python
+  license: MIT
+  license_file: LICENSE
+  summary: "Python client for Sentry (https://sentry.io)"
+  description: |
+    Python client for Sentry (https://sentry.io)
+  documentation: https://docs.sentry.io/platforms/python/
+
+extra:
+  recipe-maintainers:
+    - rxm7706
+    - alippai
+    - dgasmith
+    - djsutherland
